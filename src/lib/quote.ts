@@ -48,9 +48,9 @@ export const buildVehicleMessage = (v: VehicleRequest) =>
     `Modelo: ${v.model.trim()}`,
     `Año: ${v.year}`,
     v.engine?.trim() && `Motor: ${v.engine.trim()}`,
-    v.vin?.trim() && `VIN / chasis: ${v.vin.trim().toUpperCase()}`,
+    v.vin?.trim() && `Placa / matrícula, VIN o chasis: ${v.vin.trim().toUpperCase()}`,
     v.category && `Categoría: ${v.category}`,
-    `Repuesto: ${v.part.trim()}`,
+    `Repuesto o detalles del repuesto / carro: ${v.part.trim()}`,
   ]);
 
 export const buildPartNumberMessage = (v: PartNumberRequest) =>

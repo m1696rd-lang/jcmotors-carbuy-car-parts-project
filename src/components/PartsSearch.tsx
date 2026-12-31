@@ -354,19 +354,19 @@ const PartsSearch = () => {
                       </SelectContent>
                     </Select>
                   </Field>
-                  <Field id="search-part" label="Repuesto que necesitás" required error={errors.part}>
+                  <Field id="search-part" label="Repuesto que necesitás o info/detalles del repuesto o el carro a buscar" required error={errors.part}>
                     <Textarea
                       id="search-part"
                       value={form.part}
                       maxLength={300}
                       rows={2}
-                      placeholder="Ej.: pastillas de freno delanteras"
+                      placeholder="Ej.: pastillas de freno delanteras, detalles de la pieza o del carro que buscás"
                       aria-invalid={!!errors.part}
                       aria-describedby={described("search-part", !!errors.part)}
                       onChange={(e) => set("part", e.target.value)}
                     />
                   </Field>
-                  <Field id="search-vin" label="VIN o chasis (opcional)" hint="Ayuda a confirmar que la pieza sea la correcta.">
+                  <Field id="search-vin" label="Placa/matrícula, VIN o chasis (opcional)" hint="Ayuda a identificar tu vehículo y confirmar que la pieza sea la correcta.">
                     <Input
                       id="search-vin"
                       className="h-11 uppercase placeholder:normal-case"

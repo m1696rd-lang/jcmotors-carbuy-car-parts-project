@@ -54,7 +54,13 @@ describe("buscador", () => {
 
   it("el mensaje de WhatsApp lleva los datos del vehículo y la pieza", () => {
     const message = buildVehicleMessage({ brand: "Toyota", model: "Hilux", year: "2015", part: "Pastillas" });
-    expect(message).toContain("Marca: Toyota\nModelo: Hilux\nAño: 2015\nRepuesto: Pastillas");
+    expect(message).toContain("Marca: Toyota\nModelo: Hilux\nAño: 2015\nRepuesto o detalles del repuesto / carro: Pastillas");
+  });
+
+  it.each(["abc123", "1hgbh41jXmn109186"])("incluye la identificación opcional %s en el mensaje", (vin) => {
+    const message = buildVehicleMessage({ brand: "Toyota", model: "Hilux", year: "2015", part: "Detalles del carro a buscar", vin });
+    expect(message).toContain(`Placa / matrícula, VIN o chasis: ${vin.toUpperCase()}`);
+    expect(message).toContain("Repuesto o detalles del repuesto / carro: Detalles del carro a buscar");
   });
 
   it("rechaza números de parte incompletos", () => {
