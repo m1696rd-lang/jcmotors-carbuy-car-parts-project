@@ -3,7 +3,7 @@ export const CONTACTS = [
   { id: "juan-carlos", name: "Juan Carlos", phone: "50672332316", display: "+506 7233 2316" },
 ] as const;
 
-export const GENERIC_MESSAGE = "¡Hola! Quiero cotizar un repuesto con Repuestos El Universo.";
+export const GENERIC_MESSAGE = "¡Hola Repuestos El Universo! Quiero cotizar un repuesto.";
 
 export const waLink = (phone: string, message: string = GENERIC_MESSAGE) =>
   `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;

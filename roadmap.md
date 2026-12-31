@@ -8,3 +8,4 @@
 - [ ] Espera respuesta del usuario: redes sociales
 - [x] Categorías con selector de contacto y mensaje directo, nuevos íconos y aviso de fotos en los pasos
 - [x] Quitar óvalo decorativo de la portada
+- [x] Saludo al negocio, botones de solicitud y regreso al formulario al abrir WhatsApp

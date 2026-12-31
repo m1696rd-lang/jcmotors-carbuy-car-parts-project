@@ -1,11 +1,21 @@
 import { describe, expect, it } from "vitest";
-import { CONTACTS } from "@/lib/contacts";
-import { buildCategoryMessage, buildVehicleMessage, checkPartNumber, validateVehicleRequest } from "@/lib/quote";
+import { CONTACTS, GENERIC_MESSAGE } from "@/lib/contacts";
+import { buildCategoryMessage, buildPartNumberMessage, buildVehicleMessage, checkPartNumber, validateVehicleRequest } from "@/lib/quote";
 import { CATEGORIES } from "@/lib/categories";
 import { waLink } from "@/lib/contacts";
 import { loadVehicleCatalog } from "@/lib/vehicle-catalog";
 
 describe("contactos", () => {
+  it("abre los mensajes genéricos, por vehículo y por parte saludando al negocio", () => {
+    const messages = [
+      GENERIC_MESSAGE,
+      buildVehicleMessage({ brand: "Toyota", model: "Hilux", year: "2015", part: "Pastillas" }),
+      buildPartNumberMessage({ partNumber: "04465-0K240" }),
+    ];
+    for (const message of messages) {
+      expect(message.startsWith("¡Hola Repuestos El Universo!")).toBe(true);
+    }
+  });
   it("primero Mauricio y segundo Juan Carlos, con sus números", () => {
     expect(CONTACTS.map((c) => [c.name, c.phone])).toEqual([
       ["Mauricio", "50661274916"],
@@ -17,7 +27,7 @@ describe("contactos", () => {
 describe("buscador", () => {
   it.each(CATEGORIES)("cotiza $name directamente con cualquiera de los dos contactos", (category) => {
     const message = buildCategoryMessage(category.name);
-    expect(message).toBe(`¡Hola! Quiero cotizar un repuesto de la categoría ${category.name} con Repuestos El Universo. ¿Me pueden ayudar?`);
+    expect(message).toBe(`¡Hola Repuestos El Universo! Quiero cotizar un repuesto de la categoría ${category.name}. ¿Me pueden ayudar?`);
     for (const contact of CONTACTS) {
       const url = new URL(waLink(contact.phone, message));
       expect(url.pathname).toBe(`/${contact.phone}`);

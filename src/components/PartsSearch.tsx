@@ -63,7 +63,7 @@ const Field = ({
   </div>
 );
 
-const Ready = ({ message, onEdit }: { message: string; onEdit: () => void }) => (
+const Ready = ({ message, onEdit, onSend }: { message: string; onEdit: () => void; onSend: () => void }) => (
   <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} role="status">
     <div className="flex items-center gap-3 mb-3">
       <CheckCircle2 className="text-primary shrink-0" size={28} />
@@ -76,17 +76,14 @@ const Ready = ({ message, onEdit }: { message: string; onEdit: () => void }) => 
       {message}
     </pre>
     <div className="grid gap-3 sm:grid-cols-2">
-      {CONTACTS.map((c, i) => (
+      {CONTACTS.map((c) => (
         <a
           key={c.id}
           href={waLink(c.phone, message)}
           target="_blank"
           rel="noopener noreferrer"
-          className={
-            i === 0
-              ? "inline-flex items-center justify-center gap-2 rounded-md bg-primary px-4 py-3 font-semibold text-primary-foreground hover:bg-primary/90 active:scale-[0.98] transition-all"
-              : "inline-flex items-center justify-center gap-2 rounded-md border-2 border-primary px-4 py-3 font-semibold text-foreground hover:bg-primary/10 active:scale-[0.98] transition-all"
-          }
+          onClick={onSend}
+          className="inline-flex items-center justify-center gap-2 rounded-md bg-primary px-4 py-3 font-semibold text-primary-foreground hover:bg-primary/90 active:scale-[0.98] transition-all"
         >
           <MessageCircle size={18} />
           Enviar a {c.name}
@@ -96,10 +93,10 @@ const Ready = ({ message, onEdit }: { message: string; onEdit: () => void }) => 
     <button
       type="button"
       onClick={onEdit}
-      className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-muted-foreground hover:text-primary transition-colors"
+      className="mt-4 w-full inline-flex items-center justify-center gap-2 rounded-md bg-surface-dark px-4 py-3 text-sm font-semibold hover:opacity-90 active:scale-[0.98] transition-all"
     >
       <Pencil size={14} />
-      Editar solicitud
+      Editar o hacer nueva solicitud
     </button>
   </motion.div>
 );
@@ -196,12 +193,23 @@ const PartsSearch = () => {
 
   const described = (id: string, shown: boolean) => (shown ? `${id}-msg` : undefined);
 
+  const resetRequest = () => {
+    setReady(null);
+    setForm(EMPTY);
+    setErrors({});
+    setPartNumber("");
+    setPartVehicle("");
+    setPartTouched(false);
+    setManual(catalogFailed);
+    setParam("categoria", null);
+  };
+
   return (
     <div id="buscador" className="rounded-xl border border-border bg-card shadow-card overflow-hidden">
       <div className="h-1 bg-primary" />
       <div className="p-5 md:p-6">
         {ready ? (
-          <Ready message={ready} onEdit={() => setReady(null)} />
+          <Ready message={ready} onEdit={() => setReady(null)} onSend={resetRequest} />
         ) : (
           <>
             <h2 className="font-display text-3xl tracking-wide text-foreground mb-4">Buscar mi repuesto</h2>

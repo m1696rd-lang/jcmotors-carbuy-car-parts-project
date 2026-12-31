@@ -1,3 +1,5 @@
+import { GENERIC_MESSAGE } from "@/lib/contacts";
+
 export type VehicleRequest = {
   brand: string;
   model: string;
@@ -37,11 +39,11 @@ export const checkPartNumber = (raw: string): string | null => {
 const lines = (rows: (string | false | undefined)[]) => rows.filter(Boolean).join("\n");
 
 export const buildCategoryMessage = (category: string) =>
-  `¡Hola! Quiero cotizar un repuesto de la categoría ${category} con Repuestos El Universo. ¿Me pueden ayudar?`;
+  `¡Hola Repuestos El Universo! Quiero cotizar un repuesto de la categoría ${category}. ¿Me pueden ayudar?`;
 
 export const buildVehicleMessage = (v: VehicleRequest) =>
   lines([
-    "¡Hola! Quiero cotizar un repuesto con Repuestos El Universo.",
+    GENERIC_MESSAGE,
     `Marca: ${v.brand.trim()}`,
     `Modelo: ${v.model.trim()}`,
     `Año: ${v.year}`,
@@ -53,7 +55,7 @@ export const buildVehicleMessage = (v: VehicleRequest) =>
 
 export const buildPartNumberMessage = (v: PartNumberRequest) =>
   lines([
-    "¡Hola! Quiero cotizar un repuesto con Repuestos El Universo.",
+    GENERIC_MESSAGE,
     `Número de parte: ${v.partNumber.trim().toUpperCase()}`,
     v.vehicle?.trim() && `Vehículo: ${v.vehicle.trim()}`,
   ]);
