@@ -1,4 +1,4 @@
-import { GENERIC_MESSAGE } from "@/lib/contacts";
+import { greeting } from "@/lib/contacts";
 
 export type VehicleRequest = {
   brand: string;
@@ -38,12 +38,18 @@ export const checkPartNumber = (raw: string): string | null => {
 
 const lines = (rows: (string | false | undefined)[]) => rows.filter(Boolean).join("\n");
 
-export const buildCategoryMessage = (category: string) =>
-  `¡Hola Repuestos El Universo! Quiero cotizar un repuesto de la categoría ${category}. ¿Me pueden ayudar?`;
+/** Une el saludo al contacto elegido con el resto del mensaje. */
+export const withGreeting = (contactName: string, body: string) => `${greeting(contactName)}\n${body}`;
 
-export const buildVehicleMessage = (v: VehicleRequest) =>
+export const buildGenericMessage = (contactName: string) =>
+  `${greeting(contactName)} Quiero cotizar un repuesto.`;
+
+export const buildCategoryMessage = (category: string, contactName: string) =>
+  `${greeting(contactName)} Quiero cotizar un repuesto de la categoría ${category}. ¿Me pueden ayudar?`;
+
+/** Cuerpo del mensaje por vehículo, sin el saludo inicial. */
+export const vehicleBody = (v: VehicleRequest) =>
   lines([
-    GENERIC_MESSAGE,
     `Marca: ${v.brand.trim()}`,
     `Modelo: ${v.model.trim()}`,
     `Año: ${v.year}`,
@@ -53,9 +59,15 @@ export const buildVehicleMessage = (v: VehicleRequest) =>
     `Repuesto o detalles del repuesto / carro: ${v.part.trim()}`,
   ]);
 
-export const buildPartNumberMessage = (v: PartNumberRequest) =>
+export const buildVehicleMessage = (v: VehicleRequest, contactName: string) =>
+  withGreeting(contactName, vehicleBody(v));
+
+/** Cuerpo del mensaje por número de parte, sin el saludo inicial. */
+export const partBody = (v: PartNumberRequest) =>
   lines([
-    GENERIC_MESSAGE,
     `Número de parte: ${v.partNumber.trim().toUpperCase()}`,
     v.vehicle?.trim() && `Vehículo: ${v.vehicle.trim()}`,
   ]);
+
+export const buildPartNumberMessage = (v: PartNumberRequest, contactName: string) =>
+  withGreeting(contactName, partBody(v));

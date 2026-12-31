@@ -1,6 +1,7 @@
 import { MessageCircle } from "lucide-react";
 import Reveal from "@/components/Reveal";
 import { CONTACTS, waLink } from "@/lib/contacts";
+import { buildGenericMessage } from "@/lib/quote";
 
 const FinalCTA = () => (
   <section className="relative py-20 md:py-28 overflow-hidden">
@@ -20,7 +21,7 @@ const FinalCTA = () => (
           {CONTACTS.map((c) => (
             <a
               key={c.id}
-              href={waLink(c.phone)}
+              href={waLink(c.phone, buildGenericMessage(c.name))}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center justify-center gap-3 bg-foreground text-background px-8 py-4 rounded-md font-semibold text-lg hover:bg-foreground/90 hover:-translate-y-0.5 active:translate-y-0 transition-all"

@@ -13,10 +13,11 @@ import { CONTACTS, waLink } from "@/lib/contacts";
 import {
   FieldErrors,
   VehicleRequest,
-  buildPartNumberMessage,
-  buildVehicleMessage,
   checkPartNumber,
+  partBody,
   validateVehicleRequest,
+  vehicleBody,
+  withGreeting,
 } from "@/lib/quote";
 import { COMMON_MAKES, VehicleCatalog, loadVehicleCatalog } from "@/lib/vehicle-catalog";
 
@@ -72,14 +73,17 @@ const Ready = ({ message, onEdit, onSend }: { message: string; onEdit: () => voi
     <p className="text-sm text-muted-foreground mb-4">
       Todavía no se ha enviado. Elegí a quién escribirle y tocá enviar en WhatsApp.
     </p>
-    <pre className="whitespace-pre-wrap break-words rounded-md border border-border bg-muted p-4 font-body text-sm text-foreground mb-4">
+    <pre className="whitespace-pre-wrap break-words rounded-md border border-border bg-muted p-4 font-body text-sm text-foreground mb-2">
       {message}
     </pre>
+    <p className="text-xs text-muted-foreground mb-4">
+      El saludo inicial se ajusta según a quién le escribas.
+    </p>
     <div className="grid gap-3 sm:grid-cols-2">
       {CONTACTS.map((c) => (
         <a
           key={c.id}
-          href={waLink(c.phone, message)}
+          href={waLink(c.phone, withGreeting(c.name, message))}
           target="_blank"
           rel="noopener noreferrer"
           onClick={onSend}
@@ -177,7 +181,7 @@ const PartsSearch = () => {
       document.getElementById(`search-${first}`)?.focus();
       return;
     }
-    setReady(buildVehicleMessage({ ...form, category: category?.name }));
+    setReady(vehicleBody({ ...form, category: category?.name }));
   };
 
   const partError = checkPartNumber(partNumber);
@@ -188,7 +192,7 @@ const PartsSearch = () => {
       document.getElementById("search-part-number")?.focus();
       return;
     }
-    setReady(buildPartNumberMessage({ partNumber, vehicle: partVehicle }));
+    setReady(partBody({ partNumber, vehicle: partVehicle }));
   };
 
   const described = (id: string, shown: boolean) => (shown ? `${id}-msg` : undefined);

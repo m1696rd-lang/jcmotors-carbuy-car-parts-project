@@ -18,7 +18,7 @@ const CategoriesSection = () => {
           {CATEGORIES.map((c, i) => {
             return (
               <Reveal key={c.id} delay={(i % 4) * 0.08} className="flex">
-                <WhatsAppMenu message={buildCategoryMessage(c.name)}>
+                <WhatsAppMenu message={(name) => buildCategoryMessage(c.name, name)}>
                 <button
                   type="button"
                   className={[

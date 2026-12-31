@@ -2,6 +2,7 @@ import { MessageCircle } from "lucide-react";
 import Logo from "@/components/Logo";
 import Reveal, { SectionHeading } from "@/components/Reveal";
 import { CONTACTS, waLink } from "@/lib/contacts";
+import { buildGenericMessage } from "@/lib/quote";
 
 const ContactSection = () => (
   <section id="contacto" className="py-20 md:py-28 bg-section">
@@ -13,9 +14,8 @@ const ContactSection = () => (
           <Reveal key={c.id} delay={i * 0.1}>
             <div className="rounded-xl border border-border bg-card p-6 text-center hover:border-primary/40 hover:shadow-card-hover transition-all">
               <h3 className="font-display text-3xl tracking-wide text-foreground">{c.name}</h3>
-              <p className="text-muted-foreground mb-5">{c.display}</p>
               <a
-                href={waLink(c.phone)}
+                href={waLink(c.phone, buildGenericMessage(c.name))}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 bg-primary text-primary-foreground px-6 py-3 rounded-md font-semibold hover:bg-primary/90 active:scale-[0.98] transition-all"
