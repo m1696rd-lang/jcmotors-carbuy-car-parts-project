@@ -1,20 +1,46 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X } from "lucide-react";
-import carbuyLogo from "@/assets/carbuy-logo.png";
+import { Menu, MessageCircle, X } from "lucide-react";
+import Logo from "@/components/Logo";
+import ThemeToggle from "@/components/ThemeToggle";
+import WhatsAppMenu from "@/components/WhatsAppMenu";
+import { cn } from "@/lib/utils";
 
+// Vehículos y Financiamiento están escondidos a pedido; sus secciones siguen en src/components.
 const navLinks = [
-  { label: "Inicio", href: "#inicio" },
-  { label: "Vehículos", href: "#vehiculos" },
-  { label: "¿Cómo funciona?", href: "#proceso" },
-  { label: "Financiamiento", href: "#financiamiento" },
-  { label: "Aliados", href: "#aliados" },
-  { label: "Contacto", href: "#contacto" },
+  { label: "Inicio", id: "inicio" },
+  { label: "Buscar repuesto", id: "buscador" },
+  { label: "Categorías", id: "categorias" },
+  { label: "¿Cómo funciona?", id: "proceso" },
+  { label: "Aliados", id: "aliados" },
+  { label: "Contacto", id: "contacto" },
 ];
+
+const useActiveSection = () => {
+  const [active, setActive] = useState("inicio");
+
+  useEffect(() => {
+    const handler = () => {
+      const line = window.innerHeight * 0.4;
+      // Última sección visible cuyo inicio ya pasó la línea; "buscador" vive dentro de "inicio".
+      const current = navLinks
+        .filter((l) => l.id !== "buscador")
+        .filter((l) => (document.getElementById(l.id)?.getBoundingClientRect().top ?? Infinity) <= line)
+        .pop();
+      setActive(current?.id ?? "inicio");
+    };
+    handler();
+    window.addEventListener("scroll", handler, { passive: true });
+    return () => window.removeEventListener("scroll", handler);
+  }, []);
+
+  return active;
+};
 
 const Navbar = () => {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const active = useActiveSection();
 
   useEffect(() => {
     const handler = () => setScrolled(window.scrollY > 40);
@@ -27,72 +53,79 @@ const Navbar = () => {
       initial={{ y: -100 }}
       animate={{ y: 0 }}
       transition={{ duration: 0.6, ease: "easeOut" }}
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        scrolled
-          ? "bg-surface-dark/95 backdrop-blur-md border-b border-primary/10"
-          : "bg-transparent"
-      }`}
+      className={cn(
+        "fixed top-0 left-0 right-0 z-50 border-b transition-colors duration-300",
+        scrolled || open ? "bg-background/95 backdrop-blur-md border-border" : "bg-transparent border-transparent",
+      )}
     >
-      <div className="container flex items-center justify-between h-16 md:h-20">
-        <a href="#inicio">
-          <img src={carbuyLogo} alt="CarBuy Costa Rica" className="h-[62px] md:h-[75px] w-auto" />
+      <div className="container flex items-center justify-between gap-3 h-20 md:h-24">
+        <a href="#inicio" className="shrink-0">
+          <Logo className="h-[52px] md:h-16 w-auto" />
         </a>
 
-        {/* Desktop */}
-        <div className="hidden md:flex items-center gap-8">
+        <div className="hidden lg:flex items-center gap-5">
           {navLinks.map((link) => (
             <a
-              key={link.href}
-              href={link.href}
-              className="text-sm font-medium tracking-wide text-primary-foreground/80 hover:text-primary transition-colors"
+              key={link.id}
+              href={`#${link.id}`}
+              aria-current={active === link.id ? "location" : undefined}
+              className={cn(
+                "relative py-1 text-sm font-medium whitespace-nowrap transition-colors hover:text-primary",
+                "after:absolute after:left-0 after:-bottom-0.5 after:h-0.5 after:w-full after:origin-left after:bg-primary after:transition-transform",
+                active === link.id ? "text-primary after:scale-x-100" : "text-foreground/80 after:scale-x-0 hover:after:scale-x-100",
+              )}
             >
               {link.label}
             </a>
           ))}
-          <a
-            href="https://wa.me/50661274916?text=%C2%A1Hola!%20Me%20interesa%20cotizar%20un%20veh%C3%ADculo%20con%20CarBuy%20Costa%20Rica."
-            target="_blank"
-            rel="noopener noreferrer"
-            className="bg-primary text-primary-foreground px-5 py-2.5 rounded-md text-sm font-semibold hover:bg-primary/90 transition-colors"
-          >
-            Cotizar por WhatsApp
-          </a>
         </div>
 
-        {/* Mobile toggle */}
-        <button onClick={() => setOpen(!open)} className="md:hidden text-primary-foreground">
-          {open ? <X size={24} /> : <Menu size={24} />}
-        </button>
+        <div className="flex items-center gap-2">
+          <ThemeToggle />
+          <WhatsAppMenu align="end">
+            <button
+              type="button"
+              aria-label="Cotizar por WhatsApp"
+              className="h-10 min-w-10 inline-flex items-center justify-center gap-2 bg-primary text-primary-foreground px-0 lg:px-4 rounded-md text-sm font-semibold hover:bg-primary/90 active:scale-95 transition-all"
+            >
+              <MessageCircle size={18} />
+              <span className="hidden lg:inline">Cotizar</span>
+            </button>
+          </WhatsAppMenu>
+          <button
+            type="button"
+            onClick={() => setOpen(!open)}
+            aria-expanded={open}
+            aria-label={open ? "Cerrar menú" : "Abrir menú"}
+            className="lg:hidden w-10 h-10 flex items-center justify-center text-foreground"
+          >
+            {open ? <X size={24} /> : <Menu size={24} />}
+          </button>
+        </div>
       </div>
 
-      {/* Mobile menu */}
       <AnimatePresence>
         {open && (
           <motion.div
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
-            className="md:hidden bg-surface-dark/98 backdrop-blur-md border-t border-primary/10 overflow-hidden"
+            className="lg:hidden border-t border-border overflow-hidden"
           >
-            <div className="container py-6 flex flex-col gap-4">
+            <div className="container py-4 flex flex-col">
               {navLinks.map((link) => (
                 <a
-                  key={link.href}
-                  href={link.href}
+                  key={link.id}
+                  href={`#${link.id}`}
                   onClick={() => setOpen(false)}
-                  className="text-primary-foreground/80 hover:text-primary transition-colors font-medium py-2"
+                  className={cn(
+                    "py-3 font-medium transition-colors hover:text-primary",
+                    active === link.id ? "text-primary" : "text-foreground/80",
+                  )}
                 >
                   {link.label}
                 </a>
               ))}
-              <a
-                href="https://wa.me/50661274916?text=%C2%A1Hola!%20Me%20interesa%20cotizar%20un%20veh%C3%ADculo%20con%20CarBuy%20Costa%20Rica."
-                target="_blank"
-                rel="noopener noreferrer"
-                className="bg-primary text-primary-foreground px-5 py-3 rounded-md text-center font-semibold mt-2"
-              >
-                Cotizar por WhatsApp
-              </a>
             </div>
           </motion.div>
         )}

@@ -1,7 +1,7 @@
 import { motion, AnimatePresence } from "framer-motion";
 import { MessageCircle } from "lucide-react";
 import { useState, useEffect } from "react";
-import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
+import WhatsAppMenu from "@/components/WhatsAppMenu";
 
 const StickyWhatsApp = () => {
   const [visible, setVisible] = useState(false);
@@ -21,24 +21,16 @@ const StickyWhatsApp = () => {
           exit={{ scale: 0, opacity: 0 }}
           className="fixed bottom-6 right-6 z-50"
         >
-          <TooltipProvider>
-            <Tooltip>
-              <TooltipTrigger asChild>
-                <a
-                  href="https://wa.link/ab4b8y"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-14 h-14 rounded-full bg-primary flex items-center justify-center shadow-lg animate-pulse-glow hover:scale-110 transition-transform"
-                  aria-label="Hablar con CarBuy"
-                >
-                  <MessageCircle className="text-primary-foreground" size={26} />
-                </a>
-              </TooltipTrigger>
-              <TooltipContent side="left">
-                <p>Hablar con CarBuy</p>
-              </TooltipContent>
-            </Tooltip>
-          </TooltipProvider>
+          <WhatsAppMenu align="end" side="top">
+            <button
+              type="button"
+              className="w-14 h-14 rounded-full bg-primary flex items-center justify-center shadow-lg animate-pulse-glow [animation-iteration-count:2] hover:scale-110 active:scale-95 transition-transform"
+              aria-label="Escribir por WhatsApp"
+              title="Escribir por WhatsApp"
+            >
+              <MessageCircle className="text-primary-foreground" size={26} />
+            </button>
+          </WhatsAppMenu>
         </motion.div>
       )}
     </AnimatePresence>

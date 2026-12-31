@@ -1,0 +1,8 @@
+# Repuestos El Universo
+
+- [x] Logos, favicon, título y modo claro/oscuro
+- [x] Buscador de repuestos con catálogo VehiclesDB (sin motos), número de parte y dos WhatsApp
+- [x] Contenido para repuestos; Vehículos, Financiamiento y testimonios de compra escondidos; Aliados visibles
+- [x] Refinamiento de animaciones, jerarquía e interacciones
+- [x] Pruebas en computadora y móvil
+- [ ] Espera respuesta del usuario: redes sociales

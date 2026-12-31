@@ -51,6 +51,7 @@ export default {
           DEFAULT: "hsl(var(--card))",
           foreground: "hsl(var(--card-foreground))",
         },
+        section: "hsl(var(--section))",
         surface: {
           dark: "hsl(var(--surface-dark))",
           elevated: "hsl(var(--surface-elevated))",
