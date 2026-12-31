@@ -20,7 +20,6 @@ const HeroSection = () => {
   const parallax = !still && !isMobile;
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
   const imageY = useTransform(scrollYProgress, [0, 1], [0, 140]);
-  const ringY = useTransform(scrollYProgress, [0, 1], [0, -90]);
 
   const enter = (delay: number) => ({
     initial: { opacity: 0, y: 24 },
@@ -39,11 +38,6 @@ const HeroSection = () => {
         />
         <div className="absolute inset-0" style={{ background: "var(--hero-overlay)" }} />
       </div>
-      <motion.div
-        aria-hidden
-        style={{ y: parallax ? ringY : 0 }}
-        className="hidden md:block pointer-events-none absolute -left-40 bottom-10 h-[420px] w-[620px] -rotate-[28deg] rounded-[50%] border-2 border-primary/20"
-      />
       <div className="absolute bottom-0 left-0 right-0 h-1 bg-primary" />
 
       <div className="container relative z-10 pt-28 md:pt-32 pb-16 grid gap-10 lg:grid-cols-[1fr_1.05fr] lg:items-center">

@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { CONTACTS } from "@/lib/contacts";
-import { buildVehicleMessage, checkPartNumber, validateVehicleRequest } from "@/lib/quote";
+import { buildCategoryMessage, buildVehicleMessage, checkPartNumber, validateVehicleRequest } from "@/lib/quote";
+import { CATEGORIES } from "@/lib/categories";
+import { waLink } from "@/lib/contacts";
 import { loadVehicleCatalog } from "@/lib/vehicle-catalog";
 
 describe("contactos", () => {
@@ -13,6 +15,15 @@ describe("contactos", () => {
 });
 
 describe("buscador", () => {
+  it.each(CATEGORIES)("cotiza $name directamente con cualquiera de los dos contactos", (category) => {
+    const message = buildCategoryMessage(category.name);
+    expect(message).toBe(`¡Hola! Quiero cotizar un repuesto de la categoría ${category.name} con Repuestos El Universo. ¿Me pueden ayudar?`);
+    for (const contact of CONTACTS) {
+      const url = new URL(waLink(contact.phone, message));
+      expect(url.pathname).toBe(`/${contact.phone}`);
+      expect(url.searchParams.get("text")).toBe(message);
+    }
+  });
   it("el catálogo no incluye marcas de motos y sí carros comunes", async () => {
     const { makes } = await loadVehicleCatalog();
     for (const moto of ["Yamaha", "Kawasaki", "Ducati", "Harley-Davidson", "Bajaj"]) {

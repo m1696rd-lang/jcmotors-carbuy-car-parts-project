@@ -14,10 +14,12 @@ const WhatsAppMenu = ({
   children,
   align = "center",
   side = "bottom",
+  message,
 }: {
   children: ReactElement;
   align?: "start" | "center" | "end";
   side?: "top" | "bottom";
+  message?: string;
 }) => (
   <DropdownMenu modal={false}>
     <DropdownMenuTrigger asChild>{children}</DropdownMenuTrigger>
@@ -25,7 +27,7 @@ const WhatsAppMenu = ({
       <DropdownMenuLabel className="text-xs text-muted-foreground font-medium">¿Con quién querés hablar?</DropdownMenuLabel>
       {CONTACTS.map((c) => (
         <DropdownMenuItem key={c.id} asChild className="cursor-pointer">
-          <a href={waLink(c.phone)} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 py-2.5">
+          <a href={waLink(c.phone, message)} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 py-2.5">
             <MessageCircle size={18} className="text-primary" />
             <span>
               <span className="block font-semibold">{c.name}</span>

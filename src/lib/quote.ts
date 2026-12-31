@@ -36,6 +36,9 @@ export const checkPartNumber = (raw: string): string | null => {
 
 const lines = (rows: (string | false | undefined)[]) => rows.filter(Boolean).join("\n");
 
+export const buildCategoryMessage = (category: string) =>
+  `¡Hola! Quiero cotizar un repuesto de la categoría ${category} con Repuestos El Universo. ¿Me pueden ayudar?`;
+
 export const buildVehicleMessage = (v: VehicleRequest) =>
   lines([
     "¡Hola! Quiero cotizar un repuesto con Repuestos El Universo.",

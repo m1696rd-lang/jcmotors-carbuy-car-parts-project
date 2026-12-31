@@ -5,7 +5,7 @@ const steps = [
   { icon: Car, num: "01", title: "Identificá tu vehículo", desc: "Marca, modelo y año. Si tenés el VIN, mejor." },
   { icon: MessageSquareText, num: "02", title: "Describí el repuesto", desc: "Con tus palabras o con el número de parte." },
   { icon: Send, num: "03", title: "Enviá la solicitud", desc: "Revisás el mensaje y lo mandás por WhatsApp." },
-  { icon: MessageCircle, num: "04", title: "Recibí atención", desc: "Mauricio o Juan Carlos te responden por el mismo chat." },
+  { icon: MessageCircle, num: "04", title: "Recibí atención", desc: "Mauricio o Juan Carlos te responden por el mismo chat. Si hace falta una muestra en foto, podés enviarla una vez estés en el chat de WhatsApp." },
 ];
 
 const HowItWorks = () => (

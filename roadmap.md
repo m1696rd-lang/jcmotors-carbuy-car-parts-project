@@ -6,3 +6,5 @@
 - [x] Refinamiento de animaciones, jerarquía e interacciones
 - [x] Pruebas en computadora y móvil
 - [ ] Espera respuesta del usuario: redes sociales
+- [x] Categorías con selector de contacto y mensaje directo, nuevos íconos y aviso de fotos en los pasos
+- [x] Quitar óvalo decorativo de la portada
