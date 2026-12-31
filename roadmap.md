@@ -9,3 +9,4 @@
 - [x] Categorías con selector de contacto y mensaje directo, nuevos íconos y aviso de fotos en los pasos
 - [x] Quitar óvalo decorativo de la portada
 - [x] Saludo al negocio, botones de solicitud y regreso al formulario al abrir WhatsApp
+- [x] Saludo «Hola, <contacto>, de Repuestos El Universo!» en los mensajes y números fuera de la pantalla
