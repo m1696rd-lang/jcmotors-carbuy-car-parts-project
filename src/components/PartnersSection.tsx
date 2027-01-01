@@ -82,7 +82,7 @@ const PartnersSection = () => {
           transition={{ duration: 0.6 }}
           className="text-center mb-16"
         >
-          <p className="text-primary font-semibold text-sm tracking-widest uppercase mb-3">Ecosistema</p>
+          <p className="text-primary font-semibold text-sm tracking-widest uppercase mb-4">Ecosistema</p>
           <h2 className="font-display text-4xl md:text-5xl lg:text-6xl tracking-tight text-foreground">
             Aliados comerciales
             <br />
@@ -100,15 +100,15 @@ const PartnersSection = () => {
               initial={{ opacity: 0, y: 20 }}
               animate={inView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.4, delay: i * 0.1 }}
-              className="rounded-xl border border-border bg-card hover:border-primary/30 transition-all overflow-hidden"
+              className="surface-card border border-border bg-card hover:border-primary/30 transition-all overflow-hidden"
             >
               <button
                 onClick={() => setExpandedPartner(expandedPartner === item.name ? null : item.name)}
-                className="w-full flex items-center justify-between p-5 md:p-6 text-left"
+                className="w-full flex items-center justify-between surface-inset text-left"
                 aria-expanded={expandedPartner === item.name}
               >
                 <div className="flex items-center gap-4">
-                  <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center flex-shrink-0">
+                  <div className="w-12 h-12 nested-control bg-primary/10 flex items-center justify-center flex-shrink-0">
                     <item.icon className="text-primary" size={24} />
                   </div>
                   <div>
@@ -127,7 +127,7 @@ const PartnersSection = () => {
                 <motion.div
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
-                  className="px-5 md:px-6 pb-5 md:pb-6 pt-0"
+                  className="surface-detail-inset pt-0"
                 >
                   <p className="text-primary font-medium text-sm mb-2">{item.contact}</p>
                   <p className="text-muted-foreground text-sm leading-relaxed mb-4">{item.desc}</p>
@@ -137,7 +137,7 @@ const PartnersSection = () => {
                         href={item.whatsapp}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 text-xs font-medium px-3 py-2 rounded-lg bg-primary/10 text-primary hover:bg-primary/20 transition-colors"
+                        className="inline-flex items-center gap-2 text-xs font-medium px-4 py-2 nested-control bg-primary/10 text-primary hover:bg-primary/20 transition-colors"
                       >
                         <MessageCircle size={14} />
                         WhatsApp
@@ -148,7 +148,7 @@ const PartnersSection = () => {
                         href={item.waze}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 text-xs font-medium px-3 py-2 rounded-lg bg-primary/10 text-primary hover:bg-primary/20 transition-colors"
+                        className="inline-flex items-center gap-2 text-xs font-medium px-4 py-2 nested-control bg-primary/10 text-primary hover:bg-primary/20 transition-colors"
                       >
                         <MapPin size={14} />
                         Waze
@@ -159,7 +159,7 @@ const PartnersSection = () => {
                         href={item.facebook}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 text-xs font-medium px-3 py-2 rounded-lg bg-primary/10 text-primary hover:bg-primary/20 transition-colors"
+                        className="inline-flex items-center gap-2 text-xs font-medium px-4 py-2 nested-control bg-primary/10 text-primary hover:bg-primary/20 transition-colors"
                       >
                         <Facebook size={14} />
                         Facebook
@@ -170,7 +170,7 @@ const PartnersSection = () => {
                         href={item.instagram}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 text-xs font-medium px-3 py-2 rounded-lg bg-primary/10 text-primary hover:bg-primary/20 transition-colors"
+                        className="inline-flex items-center gap-2 text-xs font-medium px-4 py-2 nested-control bg-primary/10 text-primary hover:bg-primary/20 transition-colors"
                       >
                         <Instagram size={14} />
                         Instagram

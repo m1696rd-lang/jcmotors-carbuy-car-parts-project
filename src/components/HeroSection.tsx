@@ -80,7 +80,7 @@ const HeroSection = () => {
           <motion.a
             {...enter(0.5)}
             href="#categorias"
-            className="mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-muted-foreground hover:text-primary transition-colors"
+            className="mt-4 inline-flex items-center gap-2 text-sm font-medium text-muted-foreground hover:text-primary transition-colors"
           >
             Explorar categorías
             <ArrowDown size={14} />

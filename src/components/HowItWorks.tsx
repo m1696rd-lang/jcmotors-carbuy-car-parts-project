@@ -16,9 +16,9 @@ const HowItWorks = () => (
         {steps.map((step, i) => (
           <li key={step.num} className="flex">
             <Reveal delay={i * 0.1} className="flex w-full">
-              <div className="w-full rounded-xl border border-border bg-card p-6 border-t-2 border-t-primary">
-                <div className="flex items-center justify-between mb-5">
-                  <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center">
+              <div className="w-full surface-card border border-border bg-card surface-inset border-t-2 border-t-primary">
+                <div className="flex items-center justify-between mb-4">
+                  <div className="w-12 h-12 nested-control bg-primary/10 flex items-center justify-center">
                     <step.icon className="text-primary" size={24} />
                   </div>
                   <span className="text-primary font-display text-4xl">{step.num}</span>

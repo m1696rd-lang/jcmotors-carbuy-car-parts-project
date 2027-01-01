@@ -10,3 +10,6 @@
 - [x] Quitar óvalo decorativo de la portada
 - [x] Saludo al negocio, botones de solicitud y regreso al formulario al abrir WhatsApp
 - [x] Saludo «Hola, <contacto>, de Repuestos El Universo!» en los mensajes y números fuera de la pantalla
+
+- [x] Aplicar retícula de 8 px y radios derivados en toda la página visible
+- [x] Verificar espacios, esquinas y flujos en claro/oscuro, computadora y móvil

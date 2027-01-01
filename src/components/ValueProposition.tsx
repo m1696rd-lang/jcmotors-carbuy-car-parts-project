@@ -14,8 +14,8 @@ const ValueProposition = () => (
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
         {values.map((item, i) => (
           <Reveal key={item.title} delay={i * 0.1} className="flex">
-            <div className="group w-full p-6 md:p-8 rounded-xl border border-border bg-card hover:shadow-card-hover hover:border-primary/30 transition-all duration-300">
-              <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center mb-5 group-hover:bg-primary/20 transition-colors">
+            <div className="group w-full surface-inset surface-card border border-border bg-card hover:shadow-card-hover hover:border-primary/30 transition-all duration-300">
+              <div className="w-12 h-12 nested-control bg-primary/10 flex items-center justify-center mb-4 group-hover:bg-primary/20 transition-colors">
                 <item.icon className="text-primary" size={24} />
               </div>
               <h3 className="font-bold text-lg text-foreground mb-2">{item.title}</h3>

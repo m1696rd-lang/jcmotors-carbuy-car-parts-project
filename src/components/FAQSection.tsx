@@ -33,17 +33,17 @@ const FAQSection = () => (
     <div className="container">
       <SectionHeading eyebrow="Preguntas frecuentes" title="Dudas comunes," accent="respuestas claras" />
       <Reveal className="max-w-3xl mx-auto">
-        <Accordion type="single" collapsible className="space-y-3">
+        <Accordion type="single" collapsible className="space-y-4">
           {faqs.map((faq) => (
             <AccordionItem
               key={faq.q}
               value={faq.q}
-              className="rounded-xl border border-border bg-card px-5 md:px-6 overflow-hidden transition-colors hover:border-primary/40 data-[state=open]:border-primary"
+              className="rounded-xl border border-border bg-card px-4 md:px-6 overflow-hidden transition-colors hover:border-primary/40 data-[state=open]:border-primary"
             >
-              <AccordionTrigger className="text-left font-semibold text-sm md:text-base text-foreground hover:no-underline py-5 [&[data-state=open]]:text-primary [&>svg]:text-primary">
+              <AccordionTrigger className="text-left font-semibold text-sm md:text-base text-foreground hover:no-underline py-4 [&[data-state=open]]:text-primary [&>svg]:text-primary">
                 {faq.q}
               </AccordionTrigger>
-              <AccordionContent className="text-sm leading-relaxed pb-5 text-muted-foreground">{faq.a}</AccordionContent>
+              <AccordionContent className="text-sm leading-relaxed pb-4 text-muted-foreground">{faq.a}</AccordionContent>
             </AccordionItem>
           ))}
         </Accordion>

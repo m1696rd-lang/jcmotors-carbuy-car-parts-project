@@ -44,19 +44,19 @@ const Field = ({
   className?: string;
 }) => (
   <div className={className}>
-    <Label htmlFor={id} className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+    <Label htmlFor={id} className="mb-2 block text-xs font-semibold uppercase tracking-wider text-muted-foreground">
       {label}
       {required && <span className="text-primary"> *</span>}
     </Label>
     {children}
     {error ? (
-      <p id={`${id}-msg`} role="alert" className="mt-1.5 flex items-center gap-1 text-xs font-medium text-primary">
+      <p id={`${id}-msg`} role="alert" className="mt-2 flex items-center gap-2 text-xs font-medium text-primary">
         <AlertCircle size={13} />
         {error}
       </p>
     ) : (
       hint && (
-        <p id={`${id}-msg`} className="mt-1.5 text-xs text-muted-foreground">
+        <p id={`${id}-msg`} className="mt-2 text-xs text-muted-foreground">
           {hint}
         </p>
       )
@@ -66,20 +66,20 @@ const Field = ({
 
 const Ready = ({ message, onEdit, onSend }: { message: string; onEdit: () => void; onSend: () => void }) => (
   <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} role="status">
-    <div className="flex items-center gap-3 mb-3">
+    <div className="flex items-center gap-4 mb-4">
       <CheckCircle2 className="text-primary shrink-0" size={28} />
       <h3 className="font-display text-3xl tracking-wide text-foreground">Tu solicitud está lista</h3>
     </div>
     <p className="text-sm text-muted-foreground mb-4">
       Todavía no se ha enviado. Elegí a quién escribirle y tocá enviar en WhatsApp.
     </p>
-    <pre className="whitespace-pre-wrap break-words rounded-md border border-border bg-muted p-4 font-body text-sm text-foreground mb-2">
+    <pre className="whitespace-pre-wrap break-words nested-control border border-border bg-muted p-4 font-body text-sm text-foreground mb-2">
       {message}
     </pre>
     <p className="text-xs text-muted-foreground mb-4">
       El saludo inicial se ajusta según a quién le escribas.
     </p>
-    <div className="grid gap-3 sm:grid-cols-2">
+    <div className="grid gap-4 sm:grid-cols-2">
       {CONTACTS.map((c) => (
         <a
           key={c.id}
@@ -87,7 +87,7 @@ const Ready = ({ message, onEdit, onSend }: { message: string; onEdit: () => voi
           target="_blank"
           rel="noopener noreferrer"
           onClick={onSend}
-          className="inline-flex items-center justify-center gap-2 rounded-md bg-primary px-4 py-3 font-semibold text-primary-foreground hover:bg-primary/90 active:scale-[0.98] transition-all"
+          className="inline-flex items-center justify-center gap-2 nested-control bg-primary px-4 py-4 font-semibold text-primary-foreground hover:bg-primary/90 active:scale-[0.98] transition-all"
         >
           <MessageCircle size={18} />
           Enviar a {c.name}
@@ -97,7 +97,7 @@ const Ready = ({ message, onEdit, onSend }: { message: string; onEdit: () => voi
     <button
       type="button"
       onClick={onEdit}
-      className="mt-4 w-full inline-flex items-center justify-center gap-2 rounded-md bg-surface-dark px-4 py-3 text-sm font-semibold hover:opacity-90 active:scale-[0.98] transition-all"
+      className="mt-4 w-full inline-flex items-center justify-center gap-2 nested-control bg-surface-dark px-4 py-4 text-sm font-semibold hover:opacity-90 active:scale-[0.98] transition-all"
     >
       <Pencil size={14} />
       Editar o hacer nueva solicitud
@@ -106,7 +106,7 @@ const Ready = ({ message, onEdit, onSend }: { message: string; onEdit: () => voi
 );
 
 const submitClass =
-  "w-full inline-flex items-center justify-center gap-2 rounded-md bg-primary px-6 py-3.5 text-base font-semibold text-primary-foreground hover:bg-primary/90 active:scale-[0.98] transition-all";
+  "w-full inline-flex items-center justify-center gap-2 nested-control bg-primary px-6 py-4 text-base font-semibold text-primary-foreground hover:bg-primary/90 active:scale-[0.98] transition-all";
 
 const PartsSearch = () => {
   const [params, setParams] = useSearchParams();
@@ -209,21 +209,21 @@ const PartsSearch = () => {
   };
 
   return (
-    <div id="buscador" className="rounded-xl border border-border bg-card shadow-card overflow-hidden">
+    <div id="buscador" className="surface-card border border-border bg-card shadow-card overflow-hidden">
       <div className="h-1 bg-primary" />
-      <div className="p-5 md:p-6">
+      <div className="surface-inset">
         {ready ? (
           <Ready message={ready} onEdit={() => setReady(null)} onSend={resetRequest} />
         ) : (
           <>
             <h2 className="font-display text-3xl tracking-wide text-foreground mb-4">Buscar mi repuesto</h2>
             <Tabs value={mode} onValueChange={(v) => setParam("modo", v === "parte" ? "parte" : null)}>
-              <TabsList className="grid w-full grid-cols-2 h-auto p-1 mb-4">
-                <TabsTrigger value="vehiculo" className="gap-2 py-2 data-[state=active]:bg-primary data-[state=active]:text-primary-foreground">
+              <TabsList className="surface-tabs grid w-full grid-cols-2 h-auto mb-4">
+                <TabsTrigger value="vehiculo" className="min-h-12 gap-2 px-2 py-2 text-xs sm:text-sm whitespace-normal data-[state=active]:bg-primary data-[state=active]:text-primary-foreground">
                   <Car size={16} />
                   Por vehículo
                 </TabsTrigger>
-                <TabsTrigger value="parte" className="gap-2 py-2 data-[state=active]:bg-primary data-[state=active]:text-primary-foreground">
+                <TabsTrigger value="parte" className="min-h-12 gap-2 px-2 py-2 text-xs sm:text-sm whitespace-normal data-[state=active]:bg-primary data-[state=active]:text-primary-foreground">
                   <Hash size={16} />
                   Por número de parte
                 </TabsTrigger>
@@ -244,7 +244,7 @@ const PartsSearch = () => {
                       {manual ? (
                         <Input
                           id="search-brand"
-                          className="h-11"
+                          className="h-12"
                           value={form.brand}
                           maxLength={40}
                           placeholder="Ej.: Toyota"
@@ -283,7 +283,7 @@ const PartsSearch = () => {
                       {manual ? (
                         <Input
                           id="search-model"
-                          className="h-11"
+                          className="h-12"
                           value={form.model}
                           maxLength={60}
                           placeholder="Ej.: Hilux"
@@ -325,7 +325,7 @@ const PartsSearch = () => {
                     <Field id="search-engine" label="Motor (opcional)">
                       <Input
                         id="search-engine"
-                        className="h-11"
+                        className="h-12"
                         value={form.engine}
                         maxLength={40}
                         placeholder="Ej.: 2.4 diésel"
@@ -345,7 +345,7 @@ const PartsSearch = () => {
 
                   <Field id="search-category" label="Categoría (opcional)">
                     <Select value={category?.id ?? "none"} onValueChange={(v) => setParam("categoria", v === "none" ? null : v)}>
-                      <SelectTrigger id="search-category" className="h-11">
+                      <SelectTrigger id="search-category" className="h-12">
                         <SelectValue />
                       </SelectTrigger>
                       <SelectContent>
@@ -373,7 +373,7 @@ const PartsSearch = () => {
                   <Field id="search-vin" label="Placa/matrícula, VIN o chasis (opcional)" hint="Ayuda a identificar tu vehículo y confirmar que la pieza sea la correcta.">
                     <Input
                       id="search-vin"
-                      className="h-11 uppercase placeholder:normal-case"
+                      className="h-12 uppercase placeholder:normal-case"
                       value={form.vin}
                       maxLength={25}
                       placeholder="Está en la tarjeta de circulación"
@@ -399,7 +399,7 @@ const PartsSearch = () => {
                   >
                     <Input
                       id="search-part-number"
-                      className="h-11 uppercase"
+                      className="h-12 uppercase"
                       value={partNumber}
                       maxLength={40}
                       autoComplete="off"
@@ -411,7 +411,7 @@ const PartsSearch = () => {
                   <Field id="search-part-vehicle" label="Vehículo (opcional)">
                     <Input
                       id="search-part-vehicle"
-                      className="h-11"
+                      className="h-12"
                       value={partVehicle}
                       maxLength={100}
                       placeholder="Marca, modelo y año"

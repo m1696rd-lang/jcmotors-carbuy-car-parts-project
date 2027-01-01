@@ -58,20 +58,20 @@ const Navbar = () => {
         scrolled || open ? "bg-background/95 backdrop-blur-md border-border" : "bg-transparent border-transparent",
       )}
     >
-      <div className="container flex items-center justify-between gap-3 h-20 md:h-24">
+      <div className="container flex items-center justify-between gap-4 h-20 md:h-24">
         <a href="#inicio" className="shrink-0">
-          <Logo className="h-[52px] md:h-16 w-auto" />
+          <Logo className="h-14 md:h-16 w-auto" />
         </a>
 
-        <div className="hidden lg:flex items-center gap-5">
+        <div className="hidden lg:flex items-center gap-4">
           {navLinks.map((link) => (
             <a
               key={link.id}
               href={`#${link.id}`}
               aria-current={active === link.id ? "location" : undefined}
               className={cn(
-                "relative py-1 text-sm font-medium whitespace-nowrap transition-colors hover:text-primary",
-                "after:absolute after:left-0 after:-bottom-0.5 after:h-0.5 after:w-full after:origin-left after:bg-primary after:transition-transform",
+                "relative py-2 text-sm font-medium whitespace-nowrap transition-colors hover:text-primary",
+                "after:absolute after:left-0 after:bottom-0 after:h-0.5 after:w-full after:origin-left after:bg-primary after:transition-transform",
                 active === link.id ? "text-primary after:scale-x-100" : "text-foreground/80 after:scale-x-0 hover:after:scale-x-100",
               )}
             >
@@ -119,7 +119,7 @@ const Navbar = () => {
                   href={`#${link.id}`}
                   onClick={() => setOpen(false)}
                   className={cn(
-                    "py-3 font-medium transition-colors hover:text-primary",
+                    "py-4 font-medium transition-colors hover:text-primary",
                     active === link.id ? "text-primary" : "text-foreground/80",
                   )}
                 >

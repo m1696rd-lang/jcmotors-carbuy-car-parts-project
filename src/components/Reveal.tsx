@@ -28,7 +28,7 @@ export const SectionHeading = ({
   text?: string;
 }) => (
   <Reveal className="text-center mb-12 md:mb-16">
-    <p className="text-primary font-semibold text-sm tracking-widest uppercase mb-3">{eyebrow}</p>
+    <p className="text-primary font-semibold text-sm tracking-widest uppercase mb-4">{eyebrow}</p>
     <h2 className="font-display text-4xl md:text-5xl lg:text-6xl tracking-tight text-foreground">
       {title}
       <br />

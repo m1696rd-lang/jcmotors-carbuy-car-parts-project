@@ -53,7 +53,7 @@ const Combobox = ({
           aria-describedby={describedBy}
           disabled={disabled || loading}
           className={cn(
-            "flex h-11 w-full items-center justify-between gap-2 rounded-md border bg-background px-3 text-left text-sm transition-colors",
+            "flex h-12 w-full items-center justify-between gap-2 nested-control border bg-background px-4 text-left text-sm transition-colors",
             "hover:border-primary/50 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:border-input",
             invalid ? "border-destructive" : "border-input",
             value && !invalid && "border-primary/50",
@@ -67,8 +67,8 @@ const Combobox = ({
           )}
         </button>
       </PopoverTrigger>
-      <PopoverContent className="w-[var(--radix-popover-trigger-width)] min-w-56 p-0" align="start">
-        <Command filter={(item, search) => (normalize(item).includes(normalize(search)) ? 1 : 0)}>
+      <PopoverContent className="w-[var(--radix-popover-trigger-width)] surface-menu min-w-56" align="start" sideOffset={8}>
+        <Command className="nested-control" filter={(item, search) => (normalize(item).includes(normalize(search)) ? 1 : 0)}>
           <CommandInput placeholder={searchPlaceholder} />
           <CommandList>
             <CommandEmpty>
@@ -89,7 +89,7 @@ const Combobox = ({
                       onChange(option);
                       setOpen(false);
                     }}
-                    className="cursor-pointer"
+                    className="nested-control cursor-pointer"
                   >
                     <Check size={14} className={cn("mr-2", value === option ? "opacity-100 text-primary" : "opacity-0")} />
                     {option}
@@ -102,7 +102,7 @@ const Combobox = ({
             <button
               type="button"
               onClick={manual}
-              className="flex w-full items-center gap-2 border-t border-border px-3 py-2.5 text-sm font-medium text-primary hover:bg-muted"
+              className="flex w-full items-center gap-2 border-t border-border px-4 py-2 text-sm font-medium text-primary hover:bg-muted"
             >
               <PencilLine size={14} />
               No está en la lista

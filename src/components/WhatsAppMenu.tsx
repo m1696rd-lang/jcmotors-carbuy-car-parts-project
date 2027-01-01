@@ -25,15 +25,15 @@ const WhatsAppMenu = ({
 }) => (
   <DropdownMenu modal={false}>
     <DropdownMenuTrigger asChild>{children}</DropdownMenuTrigger>
-    <DropdownMenuContent align={align} side={side} sideOffset={8} className="min-w-60 p-2">
+    <DropdownMenuContent align={align} side={side} sideOffset={8} className="surface-menu min-w-60">
       <DropdownMenuLabel className="text-xs text-muted-foreground font-medium">¿Con quién querés hablar?</DropdownMenuLabel>
       {CONTACTS.map((c) => (
-        <DropdownMenuItem key={c.id} asChild className="cursor-pointer">
+        <DropdownMenuItem key={c.id} asChild className="nested-control cursor-pointer">
           <a
             href={waLink(c.phone, typeof message === "function" ? message(c.name) : (message ?? buildGenericMessage(c.name)))}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-3 py-2.5"
+            className="flex items-center gap-4 py-2"
           >
             <MessageCircle size={18} className="text-primary" />
             <span className="font-semibold">{c.name}</span>

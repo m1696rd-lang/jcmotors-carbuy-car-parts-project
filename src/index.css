@@ -26,6 +26,8 @@
     --input: 0 0% 90%;
     --ring: 359 98% 52%;
     --radius: 0.5rem;
+    --space-unit: 8px;
+    --control-radius: var(--space-unit);
 
     --section: 0 0% 96%;
 
@@ -115,6 +117,44 @@
       animation-duration: 0.01ms !important;
       animation-iteration-count: 1 !important;
       transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer utilities {
+  /* Radius follows the physical inset, including the enclosing border. */
+  .surface-card {
+    --surface-radius: calc(var(--space-unit) * 4);
+    --surface-inset: calc(var(--space-unit) * 2);
+    --surface-border: 1px;
+    border-radius: var(--surface-radius);
+  }
+  .surface-inset { padding: var(--surface-inset); }
+  .surface-detail-inset {
+    padding-inline: var(--surface-inset);
+    padding-bottom: var(--surface-inset);
+  }
+  .surface-tabs {
+    --surface-radius: calc(var(--space-unit) * 2);
+    --surface-inset: var(--space-unit);
+    --surface-border: 0px;
+    border-radius: var(--surface-radius);
+    padding: var(--surface-inset);
+  }
+  .surface-menu {
+    --surface-radius: calc(var(--space-unit) * 2);
+    --surface-inset: var(--space-unit);
+    --surface-border: 1px;
+    border-radius: var(--surface-radius);
+    padding: var(--surface-inset);
+  }
+  .nested-control {
+    border-radius: max(0px, calc(var(--surface-radius, var(--control-radius)) - var(--surface-inset, 0px) - var(--surface-border, 0px)));
+  }
+  @media (min-width: 768px) {
+    .surface-card {
+      --surface-radius: calc(var(--space-unit) * 5);
+      --surface-inset: calc(var(--space-unit) * 3);
     }
   }
 }

@@ -12,13 +12,13 @@ const ContactSection = () => (
       <div className="grid gap-6 sm:grid-cols-2 max-w-2xl mx-auto">
         {CONTACTS.map((c, i) => (
           <Reveal key={c.id} delay={i * 0.1}>
-            <div className="rounded-xl border border-border bg-card p-6 text-center hover:border-primary/40 hover:shadow-card-hover transition-all">
-              <h3 className="font-display text-3xl tracking-wide text-foreground">{c.name}</h3>
+            <div className="surface-card border border-border bg-card surface-inset text-center hover:border-primary/40 hover:shadow-card-hover transition-all">
+              <h3 className="mb-2 font-display text-3xl tracking-wide text-foreground">{c.name}</h3>
               <a
                 href={waLink(c.phone, buildGenericMessage(c.name))}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 bg-primary text-primary-foreground px-6 py-3 rounded-md font-semibold hover:bg-primary/90 active:scale-[0.98] transition-all"
+                className="inline-flex items-center gap-2 bg-primary text-primary-foreground px-6 py-4 nested-control font-semibold hover:bg-primary/90 active:scale-[0.98] transition-all"
               >
                 <MessageCircle size={18} />
                 Escribir a {c.name}

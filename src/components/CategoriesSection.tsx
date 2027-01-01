@@ -22,17 +22,17 @@ const CategoriesSection = () => {
                 <button
                   type="button"
                   className={[
-                    "group relative flex w-full flex-col items-start rounded-xl border bg-card p-5 md:p-6 text-left transition-all duration-300",
+                    "group relative flex w-full flex-col items-start surface-card border bg-card surface-inset text-left transition-all duration-300",
                     "hover:-translate-y-1 hover:border-primary/40 hover:shadow-card-hover active:translate-y-0 active:scale-[0.99]",
                     "border-border",
                   ].join(" ")}
                 >
-                  <span className="mb-4 flex h-12 w-12 items-center justify-center rounded-lg bg-primary/10 group-hover:bg-primary transition-colors">
+                  <span className="mb-4 flex h-12 w-12 items-center justify-center nested-control bg-primary/10 group-hover:bg-primary transition-colors">
                     <c.icon size={24} className="text-primary group-hover:text-primary-foreground group-hover:rotate-12 transition-all duration-300" />
                   </span>
-                  <h3 className="font-bold text-foreground mb-1">{c.name}</h3>
+                  <h3 className="font-bold text-foreground mb-2">{c.name}</h3>
                   <p className="text-muted-foreground text-sm leading-relaxed mb-4">{c.desc}</p>
-                  <span className="mt-auto inline-flex items-center gap-1 text-sm font-semibold text-primary">
+                  <span className="mt-auto inline-flex items-center gap-2 text-sm font-semibold text-primary">
                     Cotizar
                     <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
                   </span>

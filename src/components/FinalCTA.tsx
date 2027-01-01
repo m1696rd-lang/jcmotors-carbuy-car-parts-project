@@ -24,7 +24,7 @@ const FinalCTA = () => (
               href={waLink(c.phone, buildGenericMessage(c.name))}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-3 bg-foreground text-background px-8 py-4 rounded-md font-semibold text-lg hover:bg-foreground/90 hover:-translate-y-0.5 active:translate-y-0 transition-all"
+              className="inline-flex items-center justify-center gap-4 bg-foreground text-background px-8 py-4 rounded-md font-semibold text-lg hover:bg-foreground/90 hover:-translate-y-0.5 active:translate-y-0 transition-all"
             >
               <MessageCircle size={22} />
               WhatsApp {c.name}
